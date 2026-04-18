@@ -5,56 +5,99 @@ pygame.init()
 # Screen Configuration
 SCREEN_WIDTH = 600
 SCREEN_HEIGHT = 400
+CELL_SIZE = 20
+
+GRID_WIDTH = SCREEN_WIDTH // CELL_SIZE
+GRID_HEIGHT = SCREEN_HEIGHT // CELL_SIZE
+
 screen = pygame.display.set_mode((SCREEN_WIDTH,SCREEN_HEIGHT))
 pygame.display.set_caption("Snake Game")
 
 # Colors to reference
 WHITE = (200,200,200)
 BLACK = (0,0,0)
+GREEN = (0,255,0)
 
-# Font setup
 font = pygame.font.Font(None,36)
+
+### Input ###
+
+def handle_input(keys, direction):
+    if keys[pygame.K_w] and direction != (0, 1):
+        direction = (0, -1)
+
+    elif keys[pygame.K_s] and direction != (0, -1):
+        direction = (0, 1)
+
+    elif keys[pygame.K_a] and direction != (1, 0):
+        direction = (-1, 0)
+
+    elif keys[pygame.K_d] and direction != (-1, 0):
+        direction = (1, 0)
+    
+    return direction
+
+### Game Logic ###
+
+def update_snake(body_pos, direction):
+    head = body_pos[-1]
+    new_head = (head[0] + direction[0], head[1] + direction[1])
+
+    if (new_head in body_pos or 
+        new_head[0] <0 or new_head[0] >= GRID_WIDTH or 
+        new_head[1] <0 or new_head[1] >= GRID_HEIGHT):
+        return True,body_pos
+
+    body_pos.append(new_head)
+    body_pos.pop(0)
+
+    return False,body_pos
+
+### Drawing ###
+
+def draw_grid():
+    for x in range(0,SCREEN_WIDTH,CELL_SIZE):
+        for y in range(0,SCREEN_HEIGHT,CELL_SIZE):
+            rect = pygame.Rect(x,y,CELL_SIZE,CELL_SIZE)
+            pygame.draw.rect(screen,WHITE,rect,1)
+    
+def draw_snake(body_pos):
+    for (x,y) in body_pos:
+        rect = pygame.Rect(x*CELL_SIZE,y*CELL_SIZE,CELL_SIZE,CELL_SIZE)
+        pygame.draw.rect(screen,GREEN,rect,0)
 
 def main():
 
     running = True
-    current_direction = "RIGHT"
+    game_over = False
+    clock = pygame.time.Clock()
+
+    direction = (1, 0)
+    body_pos = [(0,0), (1,0), (2,0), (3,0), (4,0), (5,0), (6,0), (7,0), (8,0), (9,0)]
 
     while running:
-        screen.fill((BLACK))
+        screen.fill(BLACK)
         draw_grid()
+
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
 
         keys = pygame.key.get_pressed()
+        direction = handle_input(keys,direction)
 
-        if keys[pygame.K_w] and current_direction != "DOWN":
-            current_direction = "UP"
+        game_over,body_pos = update_snake(body_pos,direction)
 
-        if keys[pygame.K_s] and current_direction != "UP":
-            current_direction = "DOWN"
+        if game_over == True:
+            running = end_game(score=0)
 
-        if keys[pygame.K_a] and current_direction != "RIGHT":
-            current_direction = "LEFT"
-
-        if keys[pygame.K_d] and current_direction != "LEFT":
-            current_direction = "RIGHT"
+        draw_snake(body_pos)
+        clock.tick(10)
 
         pygame.display.flip()
-
-# Grid Configuration
-    # Top-left cell (0,0) 
-    # Bottom-left cell (0,19)
-    # Top-right cell (29,0)
-    # Bottom-right cell (29,19)
-def draw_grid():
-    CELL_SIZE = 20
-    for x in range(0,SCREEN_WIDTH,CELL_SIZE):
-        for y in range(0,SCREEN_HEIGHT,CELL_SIZE):
-            rect = pygame.Rect(x,y,CELL_SIZE,CELL_SIZE)
-            pygame.draw.rect(screen,WHITE,rect,1)
-
+    
+def end_game(score = 0):
+    return False
 
 if __name__ == "__main__":
     main()
