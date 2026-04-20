@@ -1,4 +1,6 @@
 import pygame
+import pygame_menu
+from pygame_menu import themes
 
 pygame.init()
 
@@ -66,8 +68,8 @@ def draw_snake(body_pos):
         rect = pygame.Rect(x*CELL_SIZE,y*CELL_SIZE,CELL_SIZE,CELL_SIZE)
         pygame.draw.rect(screen,GREEN,rect,0)
 
-def main():
 
+def start_game():
     running = True
     game_over = False
     clock = pygame.time.Clock()
@@ -95,7 +97,14 @@ def main():
         clock.tick(10)
 
         pygame.display.flip()
+
+def main():
+    mainmenu = pygame_menu.Menu('Welcome to Snake Game',600,400,theme=themes.THEME_GREEN)
+    mainmenu.add.button('Play',start_game)
+    mainmenu.add.button('Quit',pygame_menu.events.EXIT)
     
+    mainmenu.mainloop(screen)
+
 def end_game(score = 0):
     return False
 
