@@ -1,23 +1,46 @@
-# Snake-Python
-A Snake clone built using PyGame
+# Snake (Python + PyGame)
 
-## Setup ##
+A simple Snake clone built using PyGame.
 
-### Mac OS ###
-1. You will need access to homebrew
+## Setup
 
-2. For PyGame installation, you will need to install a few preliminary packages
+### macOS
 
-    ```zsh
-    brew install sdl2 sdl2_image sdl2_mixer sdl2_ttf
-    ```
-3. Create a python virtual environment
+#### 1. Install Homebrew (if not already installed)
 
-    ```zsh
-    python3 -m venv env
-    ```
-4. Install required libraries
+You’ll need Homebrew to install dependencies.
 
-    ```zsh
-    pip install -r requirements.txt
-    ```
+#### 2. Install required system packages
+
+```zsh
+brew install sdl2 sdl2_image sdl2_mixer sdl2_ttf
+```
+
+#### 3. Create a virtual environment
+
+```zsh
+python3 -m venv env
+```
+
+#### 4. Activate the virtual environment
+
+```zsh
+source env/bin/activate
+```
+
+#### 5. Install Python dependencies
+
+```zsh
+pip install -r requirements.txt
+```
+
+#### 6. Run the game
+
+```zsh
+python3 game/main.py
+```
+
+## Notes
+
+* Make sure you're inside the `Snake-Python` directory before running commands.
+* If you run into issues with PyGame, double-check that all SDL packages installed correctly.
